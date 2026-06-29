@@ -1,0 +1,422 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{B2E69CA1-8641-448B-802B-670C453F17B9}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>smartmed_pharmacy</RootNamespace>
+    <AssemblyName>smartmed_pharmacy</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Windows.Forms.DataVisualization" />
+    <Reference Include="Guna.UI2">
+      <HintPath>..\packages\Guna.UI2.WinForms.2.0.4.8\lib\net472\Guna.UI2.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Management" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Deployment" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Helpers\AdminThemeColors.cs" />
+    <Compile Include="Helpers\AdminFormTheme.cs" />
+    <Compile Include="Helpers\AdminNavigationHelper.cs" />
+    <Compile Include="Helpers\CustomerNavigationHelper.cs" />
+    <Compile Include="Helpers\SuperAdminFormTheme.cs" />
+    <Compile Include="Helpers\SuperAdminThemeColors.cs" />
+    <Compile Include="Helpers\SuperAdminNavigationHelper.cs" />
+    <Compile Include="Helpers\AdminStatusHelper.cs" />
+    <Compile Include="Helpers\StockStatusHelper.cs" />
+    <Compile Include="Helpers\CustomerStatusHelper.cs" />
+    <Compile Include="Helpers\SmartMedFormTheme.cs" />
+    <Compile Include="Forms\SuperAdminDashboardForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\SuperAdminDashboardForm.Designer.cs">
+      <DependentUpon>SuperAdminDashboardForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\SuperAdminManageAdminsForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\SuperAdminManageAdminsForm.Designer.cs">
+      <DependentUpon>SuperAdminManageAdminsForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\SuperAdminReportsForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\SuperAdminReportsForm.Designer.cs">
+      <DependentUpon>SuperAdminReportsForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\SuperAdminSettingsForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\SuperAdminSettingsForm.Designer.cs">
+      <DependentUpon>SuperAdminSettingsForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\AdminDashboardForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\AdminDashboardForm.Designer.cs">
+      <DependentUpon>AdminDashboardForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\AdminMedicineStockForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\AdminMedicineStockForm.Designer.cs">
+      <DependentUpon>AdminMedicineStockForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\AdminCustomerManagementForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\AdminCustomerManagementForm.Designer.cs">
+      <DependentUpon>AdminCustomerManagementForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\AdminCustomerOrderHistoryDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\AdminCustomerOrderHistoryDialog.Designer.cs">
+      <DependentUpon>AdminCustomerOrderHistoryDialog.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\AdminSettingsForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\AdminSettingsForm.Designer.cs">
+      <DependentUpon>AdminSettingsForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\AdminReportsForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\AdminReportsForm.Designer.cs">
+      <DependentUpon>AdminReportsForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\AdminOrderManagementForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\AdminOrderManagementForm.Designer.cs">
+      <DependentUpon>AdminOrderManagementForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\CustomerOrderHistoryForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\CustomerOrderHistoryForm.Designer.cs">
+      <DependentUpon>CustomerOrderHistoryForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\OffersDiscountsForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\OffersDiscountsForm.Designer.cs">
+      <DependentUpon>OffersDiscountsForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\CustomerProfileForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\CustomerProfileForm.Designer.cs">
+      <DependentUpon>CustomerProfileForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\PrescriptionUploadForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\PrescriptionUploadForm.Designer.cs">
+      <DependentUpon>PrescriptionUploadForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\CustomerOrdersForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\CustomerOrdersForm.Designer.cs">
+      <DependentUpon>CustomerOrdersForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\CustomerCartForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\CustomerCartForm.Designer.cs">
+      <DependentUpon>CustomerCartForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\CustomerDashboardForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\CustomerDashboardForm.Designer.cs">
+      <DependentUpon>CustomerDashboardForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\CustomerRegistrationForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\CustomerRegistrationForm.Designer.cs">
+      <DependentUpon>CustomerRegistrationForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\ForgotPasswordForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\ForgotPasswordForm.Designer.cs">
+      <DependentUpon>ForgotPasswordForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\LoginForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\LoginForm.Designer.cs">
+      <DependentUpon>LoginForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\MedicineStoreForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\MedicineStoreForm.Designer.cs">
+      <DependentUpon>MedicineStoreForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Controls\MedicineCardControl.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Controls\OfferCardControl.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Controls\OrderHistoryCardControl.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Helpers\SimplePdfWriter.cs" />
+    <Compile Include="Helpers\PrescriptionStatusHelper.cs" />
+    <Compile Include="Helpers\OrderStatusHelper.cs" />
+    <Compile Include="Helpers\PharmacyLogoHelper.cs" />
+    <Compile Include="Helpers\ThemeColors.cs" />
+    <Compile Include="Models\CartItem.cs" />
+    <Compile Include="Models\Admin.cs" />
+    <Compile Include="Models\AdminNotificationSettings.cs" />
+    <Compile Include="Models\AdminSettingsOverview.cs" />
+    <Compile Include="Models\PharmacyInfo.cs" />
+    <Compile Include="Models\AdminReportChartPoint.cs" />
+    <Compile Include="Models\AdminReportResult.cs" />
+    <Compile Include="Models\AdminReportSummary.cs" />
+    <Compile Include="Models\CustomerOrderReportRow.cs" />
+    <Compile Include="Models\Report.cs" />
+    <Compile Include="Models\SalesReportRow.cs" />
+    <Compile Include="Models\StockReportRow.cs" />
+    <Compile Include="Models\AdminOrderDetail.cs" />
+    <Compile Include="Models\AdminOrderRow.cs" />
+    <Compile Include="Models\OrderBase.cs" />
+    <Compile Include="Models\AdminCustomerDetail.cs" />
+    <Compile Include="Models\AdminCustomerRow.cs" />
+    <Compile Include="Models\AdminManageDetail.cs" />
+    <Compile Include="Models\AdminManageRow.cs" />
+    <Compile Include="Models\AdminDashboardOverview.cs" />
+    <Compile Include="Models\AdminRecentOrder.cs" />
+    <Compile Include="Models\CategorySalesShare.cs" />
+    <Compile Include="Models\CountMetric.cs" />
+    <Compile Include="Models\DashboardMetric.cs" />
+    <Compile Include="Models\OrderStatusCount.cs" />
+    <Compile Include="Models\SalesMetric.cs" />
+    <Compile Include="Models\AccountProfile.cs" />
+    <Compile Include="Models\Customer.cs" />
+    <Compile Include="Models\DashboardOverview.cs" />
+    <Compile Include="Models\OrderStatus.cs" />
+    <Compile Include="Models\PharmacyDocument.cs" />
+    <Compile Include="Models\Prescription.cs" />
+    <Compile Include="Models\PrescriptionStatus.cs" />
+    <Compile Include="Models\PharmacyOrder.cs" />
+    <Compile Include="Models\OrderSummary.cs" />
+    <Compile Include="Models\OrderHistoryEventArgs.cs" />
+    <Compile Include="Models\MonthlySalesPoint.cs" />
+    <Compile Include="Models\MedicineCartEventArgs.cs" />
+    <Compile Include="Models\SuperAdminOverview.cs" />
+    <Compile Include="Models\SuperAdminSystemReport.cs" />
+    <Compile Include="Models\SuperAdminReportSummary.cs" />
+    <Compile Include="Models\SuperAdminReportChartPoint.cs" />
+    <Compile Include="Models\SuperAdminReportResult.cs" />
+    <Compile Include="Models\SuperAdminAdminActivityRow.cs" />
+    <Compile Include="Models\SuperAdminOrderSummaryRow.cs" />
+    <Compile Include="Models\SuperAdminCustomerGrowthRow.cs" />
+    <Compile Include="Models\SuperAdminSalesOverviewRow.cs" />
+    <Compile Include="Models\SuperAdminSettingsOverview.cs" />
+    <Compile Include="Models\SuperAdminSystemSettings.cs" />
+    <Compile Include="Models\SystemActivity.cs" />
+    <Compile Include="Models\MedicineOfferDetail.cs" />
+    <Compile Include="Models\MedicineOfferEventArgs.cs" />
+    <Compile Include="Models\DiscountOffer.cs" />
+    <Compile Include="Models\Promotion.cs" />
+    <Compile Include="Models\MedicineItem.cs" />
+    <Compile Include="Models\MedicineStockDetail.cs" />
+    <Compile Include="Models\MedicineStockRow.cs" />
+    <Compile Include="Models\PharmacyProduct.cs" />
+    <Compile Include="Models\MedicinePriceOption.cs" />
+    <Compile Include="Models\StoreItem.cs" />
+    <Compile Include="Models\UserAccount.cs" />
+    <Compile Include="Models\UserRole.cs" />
+    <Compile Include="Data\DatabaseHelper.cs" />
+    <Compile Include="Repositories\AdminRepository.cs" />
+    <Compile Include="Repositories\IAdminRepository.cs" />
+    <Compile Include="Repositories\CartRepository.cs" />
+    <Compile Include="Repositories\CustomerRepository.cs" />
+    <Compile Include="Repositories\ICustomerRepository.cs" />
+    <Compile Include="Repositories\MedicineRepository.cs" />
+    <Compile Include="Repositories\OrderRepository.cs" />
+    <Compile Include="Repositories\PrescriptionRepository.cs" />
+    <Compile Include="Repositories\SettingsRepository.cs" />
+    <Compile Include="Program.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Services\IAdminDashboardService.cs" />
+    <Compile Include="Services\AdminDashboardService.cs" />
+    <Compile Include="Services\AdminCustomerService.cs" />
+    <Compile Include="Services\AdminSettingsService.cs" />
+    <Compile Include="Services\SuperAdminDashboardService.cs" />
+    <Compile Include="Services\ISuperAdminDashboardService.cs" />
+    <Compile Include="Services\ISuperAdminAdminService.cs" />
+    <Compile Include="Services\ISuperAdminReportService.cs" />
+    <Compile Include="Services\ISuperAdminReportExporter.cs" />
+    <Compile Include="Services\SuperAdminAdminService.cs" />
+    <Compile Include="Services\SuperAdminReportService.cs" />
+    <Compile Include="Services\SuperAdminReportPdfExporter.cs" />
+    <Compile Include="Services\ISuperAdminSettingsService.cs" />
+    <Compile Include="Services\SuperAdminSettingsService.cs" />
+    <Compile Include="Services\IAdminSettingsService.cs" />
+    <Compile Include="Services\AdminReportPdfExporter.cs" />
+    <Compile Include="Services\AdminReportService.cs" />
+    <Compile Include="Services\IAdminReportExporter.cs" />
+    <Compile Include="Services\IAdminReportService.cs" />
+    <Compile Include="Services\AdminOrderService.cs" />
+    <Compile Include="Services\IAdminOrderService.cs" />
+    <Compile Include="Services\AdminMedicineStockService.cs" />
+    <Compile Include="Services\IAdminCustomerService.cs" />
+    <Compile Include="Services\IAdminMedicineStockService.cs" />
+    <Compile Include="Services\IOrderHistoryReportExporter.cs" />
+    <Compile Include="Services\OrderHistoryPdfExporter.cs" />
+    <Compile Include="Services\IOrderHistoryService.cs" />
+    <Compile Include="Services\OrderHistoryService.cs" />
+    <Compile Include="Services\IPromotionService.cs" />
+    <Compile Include="Services\PromotionService.cs" />
+    <Compile Include="Services\ICustomerProfileService.cs" />
+    <Compile Include="Services\CustomerProfileService.cs" />
+    <Compile Include="Services\IPrescriptionService.cs" />
+    <Compile Include="Services\PrescriptionService.cs" />
+    <Compile Include="Services\CartService.cs" />
+    <Compile Include="Services\ICartService.cs" />
+    <Compile Include="Services\IOrderService.cs" />
+    <Compile Include="Services\OrderService.cs" />
+    <Compile Include="Services\AuthenticationService.cs" />
+    <Compile Include="Services\CustomerDashboardService.cs" />
+    <Compile Include="Services\CustomerService.cs" />
+    <Compile Include="Services\ICustomerDashboardService.cs" />
+    <Compile Include="Services\IMedicineStoreService.cs" />
+    <Compile Include="Services\MedicineStoreService.cs" />
+    <Compile Include="Services\PasswordRecoveryService.cs" />
+    <Compile Include="Services\PharmacyDataStore.cs" />
+    <EmbeddedResource Include="Forms\AdminDashboardForm.resx">
+      <DependentUpon>AdminDashboardForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\AdminMedicineStockForm.resx">
+      <DependentUpon>AdminMedicineStockForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\AdminCustomerManagementForm.resx">
+      <DependentUpon>AdminCustomerManagementForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\AdminCustomerOrderHistoryDialog.resx">
+      <DependentUpon>AdminCustomerOrderHistoryDialog.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\SuperAdminDashboardForm.resx">
+      <DependentUpon>SuperAdminDashboardForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\SuperAdminManageAdminsForm.resx">
+      <DependentUpon>SuperAdminManageAdminsForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\SuperAdminReportsForm.resx">
+      <DependentUpon>SuperAdminReportsForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\SuperAdminSettingsForm.resx">
+      <DependentUpon>SuperAdminSettingsForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\AdminSettingsForm.resx">
+      <DependentUpon>AdminSettingsForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\AdminReportsForm.resx">
+      <DependentUpon>AdminReportsForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\AdminOrderManagementForm.resx">
+      <DependentUpon>AdminOrderManagementForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\CustomerOrderHistoryForm.resx">
+      <DependentUpon>CustomerOrderHistoryForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\OffersDiscountsForm.resx">
+      <DependentUpon>OffersDiscountsForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\CustomerProfileForm.resx">
+      <DependentUpon>CustomerProfileForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\PrescriptionUploadForm.resx">
+      <DependentUpon>PrescriptionUploadForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\CustomerOrdersForm.resx">
+      <DependentUpon>CustomerOrdersForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\CustomerCartForm.resx">
+      <DependentUpon>CustomerCartForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\CustomerDashboardForm.resx">
+      <DependentUpon>CustomerDashboardForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\CustomerRegistrationForm.resx">
+      <DependentUpon>CustomerRegistrationForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\ForgotPasswordForm.resx">
+      <DependentUpon>ForgotPasswordForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\LoginForm.resx">
+      <DependentUpon>LoginForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\MedicineStoreForm.resx">
+      <DependentUpon>MedicineStoreForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <None Include="packages.config" />
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>
